@@ -16,7 +16,7 @@ export function Result({ dish, session, onReject, onBack, onDetails, onToast }: 
   onDetails: (d: Dish) => void;
   onToast: (s: string) => void;
 }) {
-  const { t, text, money, list } = useI18n();
+  const { t, text, money, list, hours } = useI18n();
   const r = restaurants[dish.restaurant];
   const f = session.filters;
   const matched = f.craving !== 'anything' && dish.cravings.includes(f.craving);
@@ -65,7 +65,7 @@ export function Result({ dish, session, onReject, onBack, onDetails, onToast }: 
             </div>
             <ul class="place-facts">
               <li><Icon name="pin" />{text(areas[r.area])}</li>
-              {r.hours && <li><Icon name="clock" /><span>{t('hours')}{t('colon')}<bdi dir="ltr">{r.hours}</bdi></span></li>}
+              {r.hours && <li><Icon name="clock" /><span>{t('hours')}{t('colon')}<bdi>{hours(r.hours)}</bdi></span></li>}
               <li><Icon name="bag" />{list(r.services.map((s) => t(s)))}</li>
             </ul>
             <div class="place-acts">
