@@ -1,0 +1,14 @@
+id,active,sample,name_en,name_ar,area,map_url,services,phone,whatsapp,hours,hours_checked,permission_by,permission_date,permission_for
+furn,yes,yes,Furn El Hayy,فرن الحي,mar-mikhael,https://www.google.com/maps/search/?api=1&query=Mar%20Mikhael%20Beirut,dine-in;takeaway;delivery,,+961 00 000 000,07:00 to 17:00,2026-12-31,Sample data,2026-12-31,Sample only
+teta,yes,yes,Teta’s Kitchen,مطبخ تيتا,gemmayzeh,https://www.google.com/maps/search/?api=1&query=Gemmayzeh%20Beirut,dine-in;takeaway,,+961 00 000 000,12:00 to 22:00,2026-12-31,Sample data,2026-12-31,Sample only
+foulo,yes,yes,Foul W Hommos,فول وحمّص,geitawi,https://www.google.com/maps/search/?api=1&query=Geitawi%20Beirut,dine-in;takeaway,,+961 00 000 000,06:30 to 15:00,2026-12-31,Sample data,2026-12-31,Sample only
+sikh,yes,yes,Sikh El Nar,سيخ النار,mar-mikhael,https://www.google.com/maps/search/?api=1&query=Mar%20Mikhael%20Beirut,dine-in;takeaway;delivery,,+961 00 000 000,12:00 to 01:00,2026-12-31,Sample data,2026-12-31,Sample only
+tebe,yes,yes,Abou Falafel,أبو فلافل,achrafieh,https://www.google.com/maps/search/?api=1&query=Achrafieh%20Beirut,takeaway;delivery,,+961 00 000 000,10:00 to 00:00,2026-12-31,Sample data,2026-12-31,Sample only
+helo,yes,yes,Helo El Balad,حلو البلد,achrafieh,https://www.google.com/maps/search/?api=1&query=Achrafieh%20Beirut,dine-in;takeaway;delivery,,+961 00 000 000,08:00 to 23:00,2026-12-31,Sample data,2026-12-31,Sample only
+smash,yes,yes,Side Street Burgers,برغر الزاروب,mar-mikhael,https://www.google.com/maps/search/?api=1&query=Mar%20Mikhael%20Beirut,dine-in;takeaway;delivery,,+961 00 000 000,12:00 to 02:00,2026-12-31,Sample data,2026-12-31,Sample only
+napoli,yes,yes,Forno Vento,فورنو فينتو,gemmayzeh,https://www.google.com/maps/search/?api=1&query=Gemmayzeh%20Beirut,dine-in;takeaway;delivery,,+961 00 000 000,12:00 to 23:30,2026-12-31,Sample data,2026-12-31,Sample only
+tokyo,yes,yes,Little Lantern,الفانوس الصغير,gemmayzeh,https://www.google.com/maps/search/?api=1&query=Gemmayzeh%20Beirut,dine-in;delivery,,+961 00 000 000,12:30 to 23:00,2026-12-31,Sample data,2026-12-31,Sample only
+masala,yes,yes,Masala Stairs,درج ماسالا,geitawi,https://www.google.com/maps/search/?api=1&query=Geitawi%20Beirut,dine-in;takeaway;delivery,,+961 00 000 000,12:00 to 23:00,2026-12-31,Sample data,2026-12-31,Sample only
+corner,yes,yes,Morning Corner,زاوية الصبح,achrafieh,https://www.google.com/maps/search/?api=1&query=Achrafieh%20Beirut,dine-in;takeaway,,+961 00 000 000,08:00 to 18:00,2026-12-31,Sample data,2026-12-31,Sample only
+bahr,yes,yes,Bahr W Samak,بحر وسمك,geitawi,https://www.google.com/maps/search/?api=1&query=Geitawi%20Beirut,dine-in,,+961 00 000 000,12:00 to 23:00,2026-12-31,Sample data,2026-12-31,Sample only
+casa,yes,yes,Casa Verde,كازا فيردي,mar-mikhael,https://www.google.com/maps/search/?api=1&query=Mar%20Mikhael%20Beirut,dine-in;takeaway;delivery,,+961 00 000 000,12:00 to 00:00,2026-12-31,Sample data,2026-12-31,Sample only

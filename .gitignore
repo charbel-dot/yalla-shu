@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.wrangler/
+.dev.vars
+.taste-skill/
+.impeccable/
+src/menu.json
+# Client planning documents: kept out because the repository is public.
+*_spec.md

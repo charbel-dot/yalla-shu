@@ -1,0 +1,62 @@
+# Yalla Shu
+
+A bilingual (English and Arabic) web app that helps people decide what to eat. Swipe up to 12 dishes, the ones you like land on your table, then choose one or let the table spin and pick.
+
+**The restaurants, menus and prices are samples.** Photos are openly licensed and credited in the app.
+
+## Run it
+
+Needs Node 22 or newer.
+
+```sh
+npm install
+npm run dev        # app only, instant reload
+npm run preview    # full app with the API and a local database, on port 8787
+npm test
+```
+
+## Branches and environments
+
+| Branch | Cloudflare Worker | Database |
+|---|---|---|
+| `staging` | `yalla-shu-staging` | `yalla-shu-staging` |
+| `production` | `yalla-shu` | `yalla-shu` |
+
+1. Branch from `staging`, and open a pull request back into it.
+2. GitHub runs the tests and build on every pull request.
+3. Merge, then check the staging site.
+4. Open a pull request from `staging` into `production` to release.
+
+Never commit straight to `production`. To undo a bad release, run `npx wrangler rollback --name yalla-shu`.
+
+To deploy by hand, run `npm run build`, then `npm run deploy:staging` or `npm run deploy:production`.
+
+## Change the menu
+
+Edit `data/restaurants.csv` and `data/dishes.csv` in any spreadsheet app, and save as **CSV UTF-8**. `npm run data` checks every row. If one is wrong, it names the row and publishes nothing.
+
+- Separate several values with `;`, for example `salty;spicy`.
+- To hide something, set `active` to `no` instead of deleting it.
+- Prices not checked in the last 60 days disappear from the app. Sample restaurants are exempt.
+- Dietary tags need the name of who confirmed them and the date.
+- Each photo needs `public/photos/<name>.webp` (800 × 1000) and `<name>-s.webp` (240 × 240).
+- This repository is public. Do not put private contact details in the permission columns.
+
+**Before launch:** set `sample` to `no` on real restaurants, remove the samples, and delete the `noindex` line in `index.html`.
+
+## Numbers
+
+`npm run stats` prints the decision rate, return rate and mistake reports from production. To read the reports:
+
+```sh
+npx wrangler d1 execute yalla-shu --env="" --remote --command "SELECT * FROM reports ORDER BY at DESC LIMIT 50"
+```
+
+## Where things are
+
+- `src/rank.ts`: filters, scoring and deck building
+- `src/Deck.tsx`, `src/spring.ts`: the swipe gesture and its physics
+- `src/Table.tsx`: the spinning table
+- `src/i18n.ts`: all text in both languages
+- `worker/index.ts`: usage events and mistake reports
+- `DESIGN.md`: the design rules to keep when adding screens

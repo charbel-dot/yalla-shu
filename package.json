@@ -1,0 +1,30 @@
+{
+  "name": "yalla-shu",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "data": "node scripts/import.mjs",
+    "dev": "npm run data && vite",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.worker.json",
+    "build": "npm run data && npm run typecheck && vite build",
+    "preview": "npm run build && wrangler d1 migrations apply yalla-shu-staging --env staging --local && wrangler dev --env staging",
+    "stats": "wrangler d1 execute yalla-shu --env=\"\" --remote --file scripts/stats.sql",
+    "deploy:staging": "wrangler d1 migrations apply yalla-shu-staging --env staging --remote && wrangler deploy --env staging",
+    "deploy:production": "wrangler d1 migrations apply yalla-shu --env=\"\" --remote && wrangler deploy --env=\"\""
+  },
+  "dependencies": {
+    "preact": "^11.3.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261229.1",
+    "@preact/preset-vite": "^2.10.6",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^4.1.12",
+    "wrangler": "^4.177.0"
+  }
+}
