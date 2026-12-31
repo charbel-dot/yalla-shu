@@ -78,6 +78,11 @@ h1, h2, .wordmark { font-family: var(--display); font-weight: 400; line-height: 
 .bar .icon-btn:last-child:not(:first-child), .bar .text-btn { margin-inline-end: -0.5rem; }
 .bar h1 { font-size: 1.625rem; }
 
+/* Opening screen, before the script arrives */
+.splash { display: grid; place-content: center; justify-items: center; gap: 1.2rem; min-height: 100dvh; font: 400 2.75rem/1 var(--display); }
+.splash-plate { width: 7rem; height: 7rem; border-radius: 50%; border: 1rem solid var(--white); background: var(--parsley); animation: wait 1.1s ease-in-out infinite alternate; }
+@keyframes wait { to { transform: scale(0.9); } }
+
 /* Start */
 .start { max-width: 30rem; margin-inline: auto; padding-bottom: 8.5rem; }
 .wordmark { font-size: 1.5rem; }
