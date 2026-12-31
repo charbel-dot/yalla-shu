@@ -35,7 +35,7 @@ export function Start(props: {
     const x = load<Followup | null>('followup', null);
     return x && Date.now() - x.at > 3_600_000 && dishById.has(x.dish) ? x : null;
   });
-  const set = (patch: Partial<Filters>) => setF({ ...f, ...patch });
+  const set = (patch: Partial<Filters>) => setF((prev) => ({ ...prev, ...patch }));
   const n = useMemo(() => dishes.filter((d) => matches(d, restaurants[d.restaurant], f, Date.now())).length, [f]);
   const active = [f.mood, f.budget, f.service].filter((x) => x !== null).length + f.diet.length;
 
@@ -106,7 +106,10 @@ export function Start(props: {
           {DIETS.map((d) => (
             <label key={d} class="chip">
               <input type="checkbox" name="diet" checked={f.diet.includes(d)}
-                onChange={(e) => set({ diet: e.currentTarget.checked ? [...f.diet, d] : f.diet.filter((x) => x !== d) })} />
+                onChange={(e) => {
+                  const on = e.currentTarget.checked;
+                  setF((prev) => ({ ...prev, diet: on ? [...prev.diet, d] : prev.diet.filter((x) => x !== d) }));
+                }} />
               {t(d)}
             </label>
           ))}

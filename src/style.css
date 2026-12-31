@@ -113,7 +113,7 @@ summary b { display: grid; place-items: center; min-width: 1.5rem; height: 1.5re
 .cta p { margin-bottom: 0.45rem; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
 .cta-row { display: flex; gap: 0.6rem; }
 .cta-row .btn { flex: 1; padding-inline: 1rem; }
-.followup { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; margin-top: 0.4rem; padding: 0.8rem 1rem; border-radius: 1.25rem; background: var(--lemon); font-weight: 650; }
+.followup { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.6rem; margin-block: 0.4rem 1rem; padding: 0.8rem 1rem; border-radius: 1.25rem; background: var(--lemon); font-weight: 650; }
 .followup div { display: flex; gap: 0.5rem; }
 
 /* Deck */
