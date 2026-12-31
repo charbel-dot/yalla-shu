@@ -206,7 +206,7 @@ function SwipeCard({ dish, place, exit, throwSpeed, z, onSwipe, onTap }: {
   return (
     <div class="slot" data-place={Math.min(place, 2)} style={{ zIndex: z }} inert={place !== 0}>
       <article ref={el} class="card" onPointerDown={down}>
-        <CardFace dish={dish} />
+        <CardFace dish={dish} live={place === 0} />
         <button
           class="card-hit" tabIndex={-1} aria-hidden="true"
           onClick={() => {
@@ -218,13 +218,13 @@ function SwipeCard({ dish, place, exit, throwSpeed, z, onSwipe, onTap }: {
   );
 }
 
-function CardFace({ dish }: { dish: Dish }) {
+function CardFace({ dish, live }: { dish: Dish; live: boolean }) {
   const { t, text, money } = useI18n();
   const r = restaurants[dish.restaurant];
   const tags = [...dish.cravings.map((c) => t(c)), ...dish.diet.filter((d) => !(d === 'vegetarian' && dish.diet.includes('vegan'))).map((d) => t(d))].slice(0, 3);
   return (
     <>
-      <Photo dish={dish} />
+      <Photo dish={dish} priority={live ? 'high' : 'low'} />
       <span class="stamp stamp-like" aria-hidden="true">{t('likeStamp')}</span>
       <span class="stamp stamp-pass" aria-hidden="true">{t('passStamp')}</span>
       <div class="card-body">
@@ -242,7 +242,7 @@ function CardFace({ dish }: { dish: Dish }) {
   );
 }
 
-export function Photo({ dish }: { dish: Dish }) {
+export function Photo({ dish, priority = 'auto' }: { dish: Dish; priority?: 'high' | 'low' | 'auto' }) {
   const { t, text } = useI18n();
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
@@ -258,7 +258,7 @@ export function Photo({ dish }: { dish: Dish }) {
             }}>{t('retry')}</button>
         </div>
       ) : (
-        <img src={photo(dish, 'card') + (attempt ? `?r=${attempt}` : '')} alt={text(dish.name)} width="800" height="1000" draggable={false} onError={() => setFailed(true)} />
+        <img fetchpriority={priority} src={photo(dish, 'card') + (attempt ? `?r=${attempt}` : '')} alt={text(dish.name)} width="800" height="1000" draggable={false} onError={() => setFailed(true)} />
       )}
     </div>
   );

@@ -31,6 +31,19 @@ Never commit straight to `production`. To undo a bad release, run `npx wrangler 
 
 To deploy by hand, run `npm run build`, then `npm run deploy:staging` or `npm run deploy:production`.
 
+### Automatic deploys
+
+Each Worker connects to this repository once, in the Cloudflare dashboard under **Workers & Pages > (Worker) > Settings > Builds > Connect**:
+
+| Setting | `yalla-shu-staging` | `yalla-shu` |
+|---|---|---|
+| Production branch | `staging` | `production` |
+| Build command | `npm run build` | `npm run build` |
+| Deploy command | `npx wrangler deploy --env staging` | `npx wrangler deploy --env=""` |
+| Builds for other branches | Off | Off |
+
+These builds do not change the database. When you add a file to `migrations/`, run `npm run deploy:staging` or `npm run deploy:production` yourself for that release.
+
 ## Change the menu
 
 Edit `data/restaurants.csv` and `data/dishes.csv` in any spreadsheet app, and save as **CSV UTF-8**. `npm run data` checks every row. If one is wrong, it names the row and publishes nothing.
