@@ -123,6 +123,8 @@ export function makeI18n(lang: Lang) {
     text: (x: Text) => x[lang],
     money: (n: number) => money.format(n),
     list: (xs: string[]) => list.format(xs),
+    // Owners type hours in English ("12:00 to 23:00"); only the word between two times changes.
+    hours: (s: string) => (lang === 'ar' ? s.replace(/(\d) to (?=\d)/g, '$1 إلى ') : s),
     date: (iso: string) => day.format(new Date(iso)),
     count: (n: number) => t(n === 0 ? 'count_zero' : (`count_${plural.select(n)}` as Key), { n }),
   };

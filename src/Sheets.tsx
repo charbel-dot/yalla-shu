@@ -40,7 +40,7 @@ function Sheet({ title, onClose, children }: { title: string; onClose: () => voi
 }
 
 export function DetailsSheet({ dish, session, onClose }: { dish: Dish; session: string; onClose: () => void }) {
-  const { t, text, money, date, list } = useI18n();
+  const { t, text, money, date, list, hours } = useI18n();
   const r = restaurants[dish.restaurant];
   return (
     <Sheet title={text(dish.name)} onClose={onClose}>
@@ -52,7 +52,7 @@ export function DetailsSheet({ dish, session, onClose }: { dish: Dish; session: 
           <dt>{r.sample ? t('samplePrice') : t('priceChecked')}</dt>
           <dd>{money(dish.price)}{dish.serves > 1 && `${t('comma')}${t('each', { price: money(perPerson(dish)) })}`}{!r.sample && `${t('comma')}${date(dish.priceChecked)}`}</dd>
         </div>
-        {r.hours && <div><dt>{t('hours')}</dt><dd dir="ltr">{r.hours}</dd></div>}
+        {r.hours && <div><dt>{t('hours')}</dt><dd>{hours(r.hours)}</dd></div>}
         <div><dt>{t('offers')}</dt><dd>{list(r.services.map((s) => t(s)))}</dd></div>
       </dl>
       <p class="hint">{t('allergy')}</p>
