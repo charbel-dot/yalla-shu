@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { Deck } from './Deck';
 import { DetailsSheet, InfoSheet } from './Sheets';
 import { I18nContext, initialLang, makeI18n } from './i18n';
 import { dishById, dishes, restaurants } from './menu';
+import { moodOf, setMood } from './mood';
 import { buildDeck, pickOne } from './rank';
 import { Result } from './Result';
 import { Start } from './Start';
@@ -12,7 +13,6 @@ import { track } from './track';
 import type { Dish, Filters, Session } from './types';
 
 type Screen = 'start' | 'deck' | 'table' | 'result';
-const THEME: Record<Screen, string> = { start: '#ff6fa3', deck: '#ffe1ea', table: '#14694a', result: '#ffd43b' };
 const go = (s: Screen) => {
   location.hash = s === 'start' ? '' : s;
 };
@@ -46,6 +46,14 @@ export function App() {
 
   useEffect(() => saveSession(session), [session]);
 
+  // The start screen sets its own colour from the chosen craving.
+  const mood = screen === 'deck' ? moodOf(dishById.get(session!.deck[session!.index]))
+    : screen === 'result' ? moodOf(dishById.get(session!.pick!))
+      : (session?.filters.craving ?? 'anything');
+  useLayoutEffect(() => {
+    if (screen !== 'start') setMood(mood, false);
+  }, [screen, mood]);
+
   useEffect(() => {
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
@@ -53,8 +61,6 @@ export function App() {
   }, [lang]);
 
   useEffect(() => {
-    document.body.dataset.screen = screen;
-    document.querySelector('meta[name=theme-color]')?.setAttribute('content', THEME[screen]);
     scrollTo(0, 0);
     // Move screen readers to the new screen, but leave the first load alone.
     if (!firstRender.current) main.current?.focus({ preventScroll: true });

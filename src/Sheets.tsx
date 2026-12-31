@@ -10,6 +10,12 @@ import type { Dish } from './types';
 function Sheet({ title, onClose, children }: { title: string; onClose: () => void; children: preact.ComponentChildren }) {
   const { t } = useI18n();
   const ref = useRef<HTMLDialogElement>(null);
+  // Leaves the way it came: slides down, then closes.
+  const close = () => {
+    if (ref.current!.classList.contains('closing')) return;
+    ref.current!.classList.add('closing');
+    setTimeout(() => ref.current?.close(), 220);
+  };
   useEffect(() => {
     const d = ref.current!;
     d.showModal();
@@ -17,11 +23,15 @@ function Sheet({ title, onClose, children }: { title: string; onClose: () => voi
   }, []);
   return (
     <dialog ref={ref} class="sheet" aria-labelledby="sheet-title" onClose={onClose}
-      onClick={(e) => e.target === ref.current && ref.current?.close()}>
+      onCancel={(e) => {
+        e.preventDefault();
+        close();
+      }}
+      onClick={(e) => e.target === ref.current && close()}>
       <div class="sheet-in">
         <header>
           <h2 id="sheet-title">{title}</h2>
-          <button class="icon-btn" onClick={() => ref.current?.close()} aria-label={t('close')}><Icon name="x" /></button>
+          <button class="icon-btn" onClick={close} aria-label={t('close')}><Icon name="x" /></button>
         </header>
         {children}
       </div>
@@ -35,8 +45,8 @@ export function DetailsSheet({ dish, session, onClose }: { dish: Dish; session: 
   return (
     <Sheet title={text(dish.name)} onClose={onClose}>
       <Photo dish={dish} />
-      <p class="lead">{text(dish.description)}</p>
-      <dl>
+      <p>{text(dish.description)}</p>
+      <dl class="group">
         <div><dt>{text(r.name)}</dt><dd>{text(areas[r.area])}</dd></div>
         <div>
           <dt>{r.sample ? t('samplePrice') : t('priceChecked')}</dt>
@@ -72,11 +82,11 @@ function Report({ dish, session }: { dish: Dish; session: string }) {
           }
         }}
       >
-        <div class="chips">
+        <div class="group">
           {(['price', 'photo', 'gone', 'other'] as const).map((k, i) => (
-            <label key={k} class="chip">
-              <input type="radio" name="reason" value={k} defaultChecked={i === 0} />
+            <label key={k} class="row">
               {t({ price: 'mPrice', photo: 'mPhoto', gone: 'mGone', other: 'mOther' }[k] as 'mPrice')}
+              <input type="radio" name="reason" value={k} defaultChecked={i === 0} />
             </label>
           ))}
         </div>
