@@ -1,7 +1,8 @@
-import { useMemo, useState } from 'preact/hooks';
+import { useLayoutEffect, useMemo, useState } from 'preact/hooks';
 import { useI18n } from './i18n';
 import { Icon } from './icons';
 import { areas, dishById, dishes, hasSamples, restaurants } from './menu';
+import { setMood } from './mood';
 import { matches } from './rank';
 import { load, save } from './store';
 import { track } from './track';
@@ -37,7 +38,8 @@ export function Start(props: {
   });
   const set = (patch: Partial<Filters>) => setF((prev) => ({ ...prev, ...patch }));
   const n = useMemo(() => dishes.filter((d) => matches(d, restaurants[d.restaurant], f, Date.now())).length, [f]);
-  const active = [f.mood, f.budget, f.service].filter((x) => x !== null).length + f.diet.length;
+  useLayoutEffect(() => setMood(f.craving, true), [f.craving]);
+  const active = [f.mood, f.service].filter((x) => x !== null).length + f.diet.length;
 
   const answer = (yes: boolean) => {
     track('followup_answered', followup!.session, { dish: followup!.dish, value: yes ? 'yes' : 'no' });
@@ -56,6 +58,7 @@ export function Start(props: {
     >
       <header class="bar">
         <span class="wordmark" translate={false}>{t('brand')}</span>
+        <span />
         <button type="button" class="text-btn" onClick={props.onLang} lang={t('switchLang') === 'English' ? 'en' : 'ar'}>{t('switchLang')}</button>
       </header>
 
@@ -63,8 +66,8 @@ export function Start(props: {
         <section class="followup">
           <p>{t('didYouGo', { dish: text(dishById.get(followup.dish)!.name) })}</p>
           <div>
-            <button type="button" class="chip" onClick={() => answer(true)}>{t('yes')}</button>
-            <button type="button" class="chip" onClick={() => answer(false)}>{t('no')}</button>
+            <button type="button" class="btn" onClick={() => answer(true)}>{t('yes')}</button>
+            <button type="button" class="btn" onClick={() => answer(false)}>{t('no')}</button>
           </div>
         </section>
       )}
@@ -74,78 +77,79 @@ export function Start(props: {
         <p>{t('sub')}</p>
       </div>
 
-      <fieldset class="plates">
-        <legend>{t('craving')}</legend>
-        {CRAVINGS.map(([id, img]) => (
-          <label key={id} class={`plate-choice p-${id}`}>
-            <input type="radio" name="craving" checked={f.craving === id} onChange={() => set({ craving: id })} />
-            <span class="plate">
+      <fieldset>
+        <legend class="sr-only">{t('craving')}</legend>
+        <div class="choices">
+          {CRAVINGS.map(([id, img]) => (
+            <label key={id} class="choice" data-mood={id}>
+              <input type="radio" name="craving" checked={f.craving === id} onChange={() => set({ craving: id })} />
               <img src={`/photos/${img}-s.webp`} alt="" width="240" height="240" fetchpriority="high" />
-              <span class="tick"><Icon name="check" /></span>
-            </span>
-            <span class="plate-label">{t(id)}</span>
-          </label>
-        ))}
-      </fieldset>
-
-      <Chips
-        name="area" legend={t('where')} value={f.area} onChange={(area) => set({ area })}
-        options={[['all', t('allAreas')], ...Object.entries(areas).map(([k, v]) => [k, text(v)] as [string, string])]}
-      />
-
-      <details class="more-filters" open={active > 0 || undefined}>
-        <summary><Icon name="sliders" /> {t('filters')}{active > 0 && <b>{active}</b>}</summary>
-        <Chips name="mood" legend={t('mood')} value={f.mood ?? ''} onChange={(v) => set({ mood: (v || null) as Mood | null })}
-          options={[['', t('any')], ...MOODS.map((m) => [m, t(m)] as [string, string])]} />
-        <Chips name="budget" legend={t('budget')} value={f.budget ? String(f.budget) : ''} onChange={(v) => set({ budget: v ? +v : null })}
-          options={[['', t('any')], ...BUDGETS.map((b) => [String(b), t('upTo', { n: money(b) })] as [string, string])]} />
-        <Chips name="service" legend={t('service')} value={f.service ?? ''} onChange={(v) => set({ service: (v || null) as Service | null })}
-          options={[['', t('any')], ...SERVICES.map((s) => [s, t(s)] as [string, string])]} />
-        <fieldset class="chips">
-          <legend>{t('diet')}</legend>
-          {DIETS.map((d) => (
-            <label key={d} class="chip">
-              <input type="checkbox" name="diet" checked={f.diet.includes(d)}
-                onChange={(e) => {
-                  const on = e.currentTarget.checked;
-                  setF((prev) => ({ ...prev, diet: on ? [...prev.diet, d] : prev.diet.filter((x) => x !== d) }));
-                }} />
-              {t(d)}
+              {t(id)}
+              <Icon name="check" />
             </label>
           ))}
+        </div>
+      </fieldset>
+
+      <div class="filters">
+        <div class="group">
+          <Row label={t('where')} name="area" value={f.area} onChange={(area) => set({ area })}
+            options={[['all', t('allAreas')], ...Object.entries(areas).map(([k, v]) => [k, text(v)] as [string, string])]} />
+          <Row label={t('budget')} name="budget" value={f.budget ? String(f.budget) : ''} onChange={(v) => set({ budget: v ? +v : null })}
+            options={[['', t('any')], ...BUDGETS.map((b) => [String(b), t('upTo', { n: money(b) })] as [string, string])]} />
+        </div>
+        <details class="more-filters" open={active > 0 || undefined}>
+          <summary>{t('filters')}<Icon name="down" /></summary>
+          <div class="group">
+            <Row label={t('mood')} name="mood" value={f.mood ?? ''} onChange={(v) => set({ mood: (v || null) as Mood | null })}
+              options={[['', t('any')], ...MOODS.map((m) => [m, t(m)] as [string, string])]} />
+            <Row label={t('service')} name="service" value={f.service ?? ''} onChange={(v) => set({ service: (v || null) as Service | null })}
+              options={[['', t('any')], ...SERVICES.map((s) => [s, t(s)] as [string, string])]} />
+          </div>
+          <fieldset class="group">
+            <legend class="sr-only">{t('diet')}</legend>
+            {DIETS.map((d) => (
+              <label key={d} class="row">
+                {t(d)}
+                <input type="checkbox" role="switch" class="switch" name="diet" checked={f.diet.includes(d)}
+                  onChange={(e) => {
+                    const on = e.currentTarget.checked;
+                    setF((prev) => ({ ...prev, diet: on ? [...prev.diet, d] : prev.diet.filter((x) => x !== d) }));
+                  }} />
+              </label>
+            ))}
+          </fieldset>
           <p class="hint">{t('dietNote')}</p>
-        </fieldset>
-      </details>
+        </details>
+      </div>
 
       <footer class="fine">
-        {hasSamples && <p>{t('sample')}</p>}
+        {hasSamples && <p class="hint">{t('sample')}</p>}
         <p>
           <button type="button" class="link" onClick={() => props.onInfo('privacy')}>{t('privacy')}</button>
           <button type="button" class="link" onClick={() => props.onInfo('credits')}>{t('credits')}</button>
         </p>
       </footer>
 
-      <div class="cta">
+      <div class="dock">
         <p role="status">{count(n)}</p>
-        <div class="cta-row">
+        <div class="dock-row">
+          {props.resume && <button type="button" class="btn" onClick={props.resume}>{t('resume')}</button>}
           <button type="submit" class="btn btn-main">{t('go')}</button>
-          {props.resume && <button type="button" class="btn btn-soft" onClick={props.resume}>{t('resume')}</button>}
         </div>
       </div>
     </form>
   );
 }
 
-function Chips(p: { name: string; legend: string; value: string; options: [string, string][]; onChange: (v: string) => void }) {
+function Row(p: { label: string; name: string; value: string; options: [string, string][]; onChange: (v: string) => void }) {
   return (
-    <fieldset class="chips">
-      <legend>{p.legend}</legend>
-      {p.options.map(([v, label]) => (
-        <label key={v} class="chip">
-          <input type="radio" name={p.name} checked={p.value === v} onChange={() => p.onChange(v)} />
-          {label}
-        </label>
-      ))}
-    </fieldset>
+    <label class="row">
+      {p.label}
+      <select name={p.name} value={p.value} onChange={(e) => p.onChange(e.currentTarget.value)}>
+        {p.options.map(([v, label]) => <option key={v} value={v} selected={v === p.value}>{label}</option>)}
+      </select>
+      <Icon name="updown" />
+    </label>
   );
 }

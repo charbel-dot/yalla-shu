@@ -57,14 +57,12 @@ export function Deck(p: {
     <div class="deck">
       <header class="bar">
         <button class="icon-btn" onClick={p.onBack} aria-label={t('back')}><Icon name="back" flip /></button>
-        <h1 class="progress-text">
+        <h1 class="bar-title">
           {current ? t('progress', { n: index + 1, total: deck.length }) : t('deckDone')}
         </h1>
         <button class="icon-btn" onClick={p.onUndo} disabled={!canUndo} aria-label={t('undo')}><Icon name="undo" /></button>
       </header>
-      <div class="pips" aria-hidden="true">
-        {deck.map((id, i) => <i key={id} class={i < index ? (likedAt(i) ? 'yes' : 'no') : i === index ? 'now' : ''} />)}
-      </div>
+      <div class="progress" aria-hidden="true"><i style={{ transform: `scaleX(${index / deck.length})` }} /></div>
 
       <div class="stack">
         {cards.map(({ id, i }) => (
@@ -77,8 +75,8 @@ export function Deck(p: {
           <div class="deck-end">
             <h2>{t(p.likes.length ? 'deckLikes' : 'deckNoLikes')}</h2>
             {p.likes.length > 0 && <button class="btn btn-main" onClick={p.onTable}>{t('seeLikes')}</button>}
-            <button class={p.likes.length ? 'btn btn-soft' : 'btn btn-main'} onClick={p.onMore}>{t('more')}</button>
-            <button class="btn btn-soft" onClick={p.onBack}>{t('changeFilters')}</button>
+            <button class={p.likes.length ? 'btn' : 'btn btn-main'} onClick={p.onMore}>{t('more')}</button>
+            <button class="btn" onClick={p.onBack}>{t('changeFilters')}</button>
           </div>
         )}
       </div>
@@ -93,12 +91,12 @@ export function Deck(p: {
 
       <button class="tray" onClick={p.onTable} disabled={!p.likes.length}>
         <span class="tray-plates" aria-hidden="true">
-          {p.likes.slice(-5).map((d) => (
+          {p.likes.slice(-3).map((d) => (
             <img key={d.id} src={photo(d, 'plate')} alt="" width="240" height="240" />
           ))}
         </span>
         <span class="tray-label">
-          {p.likes.length ? <><b>{t('seeLikes')}</b> <span>{t('likesCount', { n: p.likes.length })}</span></> : t('tableHint')}
+          {p.likes.length ? t('seeLikesN', { n: p.likes.length }) : t('tableHint')}
         </span>
       </button>
       <span class="sr-only">{current && text(current.name)}</span>
@@ -232,11 +230,10 @@ function CardFace({ dish, live }: { dish: Dish; live: boolean }) {
           <h2>{text(dish.name)}</h2>
           <p class="price">{money(dish.price)}</p>
         </div>
-        <p class="card-where">
-          <span>{text(r.name)}{t('comma')}{text(areas[r.area])}</span>
-          {dish.serves > 1 && <span>{t('serves', { n: dish.serves })}{t('comma')}{t('each', { price: money(perPerson(dish)) })}</span>}
+        <p class="card-where">{text(r.name)}</p>
+        <p class="hint">
+          {[text(areas[r.area]), ...(dish.serves > 1 ? [t('serves', { n: dish.serves }), t('each', { price: money(perPerson(dish)) })] : tags)].join(t('comma'))}
         </p>
-        <ul class="tags">{tags.map((x) => <li key={x}>{x}</li>)}</ul>
       </div>
     </>
   );
@@ -251,7 +248,7 @@ export function Photo({ dish, priority = 'auto' }: { dish: Dish; priority?: 'hig
       {failed ? (
         <div class="photo-fail">
           <p>{t('photoFail')}</p>
-          <button class="chip" onPointerDown={(e) => e.stopPropagation()}
+          <button class="btn" onPointerDown={(e) => e.stopPropagation()}
             onClick={() => {
               setAttempt(attempt + 1);
               setFailed(false);

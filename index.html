@@ -4,19 +4,24 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
     <title>Yalla Shu: swipe to decide what to eat</title>
-    <meta name="description" content="Swipe a few dishes, fill your table, and let it pick dinner in Beirut." />
-    <!-- Sample menus: remove this line when real restaurants go live. -->
+    <meta name="description" content="Swipe through dishes in Beirut, build a shortlist and choose where to eat." />
+    <!-- The build removes this line once the menu has no sample restaurants. -->
     <meta name="robots" content="noindex" />
-    <meta name="theme-color" content="#ff6fa3" />
+    <meta name="theme-color" content="#ffedd1" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#261c0c" media="(prefers-color-scheme: dark)" />
+    <meta property="og:title" content="Yalla Shu" />
+    <meta property="og:description" content="Swipe through dishes in Beirut, build a shortlist and choose where to eat." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://yalla-shu.nassehcharbel.workers.dev/og.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="apple-touch-icon" href="/icon-180.png" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <link rel="preload" href="/fonts/lalezar-latin.woff2" as="font" type="font/woff2" crossorigin />
   </head>
-  <body data-screen="start">
+  <body class="soft">
     <div id="app">
       <!-- Shown until the script arrives; the wording works in both languages. -->
       <div class="splash" role="status" aria-label="Loading / عم نحمّل">
-        <span class="splash-plate"></span>
         <b translate="no">Yalla Shu</b>
       </div>
     </div>

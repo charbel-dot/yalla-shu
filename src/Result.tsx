@@ -47,21 +47,39 @@ export function Result({ dish, session, onReject, onBack, onDetails, onToast }: 
         <button class="icon-btn" onClick={onBack} aria-label={t('backToTable')}><Icon name="back" flip /></button>
       </header>
       <div class="result-layout">
-        <img class="hero-plate" src={photo(dish, 'card')} alt={text(dish.name)} width="800" height="1000" />
+        <img class="result-photo" src={photo(dish, 'card')} alt={text(dish.name)} width="800" height="1000" />
         <div class="result-text">
-          <h1>{text(dish.name)}</h1>
-          <p class="result-where">{text(r.name)}{t('comma')}{money(dish.price)}</p>
-          <p class="reason">{reason}</p>
-          <div class="contacts">
-            <a class="btn btn-main" href={r.map} target="_blank" rel="noopener" onClick={contact('directions')}><Icon name="pin" /> {t('directions')}</a>
-            {r.whatsapp && (
-              <a class="btn btn-soft" target="_blank" rel="noopener" onClick={contact('whatsapp')}
-                href={`https://wa.me/${r.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(t('waText', { dish: text(dish.name) }))}`}>
-                <Icon name="chat" /> {t('whatsapp')}
-              </a>
-            )}
-            {r.phone && <a class="btn btn-soft" href={`tel:${r.phone.replace(/[^\d+]/g, '')}`} onClick={contact('call')}><Icon name="phone" /> {t('call')}</a>}
+          <div class="result-head">
+            <h1>{text(dish.name)}</h1>
+            <p class="price">{money(dish.price)}</p>
           </div>
+          <p class="reason">{reason}</p>
+
+          <section class="place" aria-labelledby="place-name">
+            <div class="place-head">
+              <span class="place-mark"><Icon name="store" /></span>
+              <div>
+                <p class="place-label">{t(r.sample ? 'fromSample' : 'from')}</p>
+                <h2 id="place-name">{text(r.name)}</h2>
+              </div>
+            </div>
+            <ul class="place-facts">
+              <li><Icon name="pin" />{text(areas[r.area])}</li>
+              {r.hours && <li><Icon name="clock" /><span>{t('hours')}{t('colon')}<bdi dir="ltr">{r.hours}</bdi></span></li>}
+              <li><Icon name="bag" />{list(r.services.map((s) => t(s)))}</li>
+            </ul>
+            <div class="place-acts">
+              <a class="place-act" href={r.map} target="_blank" rel="noopener" onClick={contact('directions')}><Icon name="pin" />{t('directions')}</a>
+              {r.whatsapp && (
+                <a class="place-act" target="_blank" rel="noopener" onClick={contact('whatsapp')}
+                  href={`https://wa.me/${r.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(t('waText', { dish: text(dish.name) }))}`}>
+                  <Icon name="chat" />{t('whatsapp')}
+                </a>
+              )}
+              {r.phone && <a class="place-act" href={`tel:${r.phone.replace(/[^\d+]/g, '')}`} onClick={contact('call')}><Icon name="phone" />{t('call')}</a>}
+            </div>
+          </section>
+
           <div class="result-more">
             <button class="link" onClick={onReject}>{t('notThis')}</button>
             <button class="link" onClick={() => onDetails(dish)}>{t('details')}</button>

@@ -1,6 +1,6 @@
 # Yalla Shu
 
-A bilingual (English and Arabic) web app that helps people decide what to eat. Swipe up to 12 dishes, the ones you like land on your table, then choose one or let the table spin and pick.
+A bilingual (English and Arabic) web app that helps people decide what to eat. Swipe through up to 12 dishes, build a shortlist, then choose one or let the app pick. The result shows which restaurant serves it and how to get there.
 
 **The restaurants, menus and prices are samples.** Photos are openly licensed and credited in the app.
 
@@ -27,7 +27,7 @@ npm test
 3. Merge, then check the staging site.
 4. Open a pull request from `staging` into `production` to release.
 
-Never commit straight to `production`. To undo a bad release, run `npx wrangler rollback --name yalla-shu`.
+`production` is protected: it only accepts pull requests whose `check` test run has passed, and that applies to admins too. To undo a bad release, run `npx wrangler rollback --name yalla-shu`.
 
 To deploy by hand, run `npm run build`, then `npm run deploy:staging` or `npm run deploy:production`.
 
@@ -55,7 +55,7 @@ Edit `data/restaurants.csv` and `data/dishes.csv` in any spreadsheet app, and sa
 - Each photo needs `public/photos/<name>.webp` (800 × 1000) and `<name>-s.webp` (240 × 240).
 - This repository is public. Do not put private contact details in the permission columns.
 
-**Before launch:** set `sample` to `no` on real restaurants, remove the samples, and delete the `noindex` line in `index.html`.
+**Before launch:** set `sample` to `no` on real restaurants, and remove the samples. The build then lets search engines in by itself. If you use your own domain, update the `og:image` address in `index.html`.
 
 ## Numbers
 
@@ -69,7 +69,9 @@ npx wrangler d1 execute yalla-shu --env="" --remote --command "SELECT * FROM rep
 
 - `src/rank.ts`: filters, scoring and deck building
 - `src/Deck.tsx`, `src/spring.ts`: the swipe gesture and its physics
-- `src/Table.tsx`: the spinning table
+- `src/Table.tsx`: the shortlist and "Pick one for me"
+- `src/Result.tsx`: the chosen dish and its restaurant
+- `src/mood.ts`: the screen colour that follows each dish
 - `src/i18n.ts`: all text in both languages
 - `worker/index.ts`: usage events and mistake reports
 - `DESIGN.md`: the design rules to keep when adding screens
