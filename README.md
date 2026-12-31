@@ -33,16 +33,16 @@ To deploy by hand, run `npm run build`, then `npm run deploy:staging` or `npm ru
 
 ### Automatic deploys
 
-Each Worker connects to this repository once, in the Cloudflare dashboard under **Workers & Pages > (Worker) > Settings > Builds > Connect**:
+A push to `staging` or `production` deploys that site. Each Worker is connected to this repository in the Cloudflare dashboard under **Workers & Pages > (Worker) > Settings > Builds > Connect**:
 
 | Setting | `yalla-shu-staging` | `yalla-shu` |
 |---|---|---|
 | Production branch | `staging` | `production` |
 | Build command | `npm run build` | `npm run build` |
-| Deploy command | `npx wrangler deploy --env staging` | `npx wrangler deploy --env=""` |
+| Deploy command | `npm run deploy:staging` | `npm run deploy:production` |
 | Builds for other branches | Off | Off |
 
-These builds do not change the database. When you add a file to `migrations/`, run `npm run deploy:staging` or `npm run deploy:production` yourself for that release.
+These builds also apply any new files in `migrations/` to that site's database, before the code goes live. Both use the Cloudflare API token named `yalla-shu build token`.
 
 ## Change the menu
 
